@@ -1,0 +1,120 @@
+@SimpleEDMS_HostAddress = http://localhost:5209
+@directorToken = paste-director-jwt-here
+@managerToken = paste-manager-jwt-here
+@juniorToken = paste-junior-jwt-here
+@directorId = paste-director-id-here
+@managerId = paste-manager-id-here
+@juniorId = paste-junior-id-here
+@documentId = paste-document-id-here
+
+### Регистрация Director
+POST {{SimpleEDMS_HostAddress}}/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Alice Director",
+  "email": "director@simple-edms.local",
+  "password": "Password123!",
+  "position": "Director",
+  "department": "Executive",
+  "managerId": null
+}
+
+###
+
+### Регистрация Manager
+POST {{SimpleEDMS_HostAddress}}/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Bob Manager",
+  "email": "manager@simple-edms.local",
+  "password": "Password123!",
+  "position": "Manager",
+  "department": "Operations",
+  "managerId": "{{directorId}}"
+}
+
+###
+
+### Регистрация Junior
+POST {{SimpleEDMS_HostAddress}}/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Charlie Junior",
+  "email": "junior@simple-edms.local",
+  "password": "Password123!",
+  "position": "Junior",
+  "department": "Operations",
+  "managerId": "{{managerId}}"
+}
+
+###
+
+### Логин Junior
+POST {{SimpleEDMS_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "junior@simple-edms.local",
+  "password": "Password123!"
+}
+
+###
+
+### Создать документ
+POST {{SimpleEDMS_HostAddress}}/documents
+Authorization: Bearer {{juniorToken}}
+Content-Type: application/json
+
+{
+  "title": "Monthly Operations Report",
+  "content": "Summary of monthly operations and action items.",
+  "type": "Report"
+}
+
+###
+
+### Отправить документ Director через цепочку согласования
+POST {{SimpleEDMS_HostAddress}}/documents/{{documentId}}/send
+Authorization: Bearer {{juniorToken}}
+Content-Type: application/json
+
+{
+  "targetWorkerId": "{{directorId}}",
+  "requireSignature": true,
+  "comment": "Please review and approve."
+}
+
+###
+
+### Inbox Manager
+GET {{SimpleEDMS_HostAddress}}/inbox
+Authorization: Bearer {{managerToken}}
+Accept: application/json
+
+###
+
+### Подписать документ от имени Manager
+POST {{SimpleEDMS_HostAddress}}/documents/{{documentId}}/sign
+Authorization: Bearer {{managerToken}}
+Content-Type: application/json
+
+{
+  "comment": "Reviewed."
+}
+
+###
+
+### История согласования
+GET {{SimpleEDMS_HostAddress}}/documents/{{documentId}}/history
+Authorization: Bearer {{juniorToken}}
+Accept: application/json
+
+###
+
+### Журнал аудита
+GET {{SimpleEDMS_HostAddress}}/audit
+Authorization: Bearer {{directorToken}}
+Accept: application/json

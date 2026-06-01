@@ -1,0 +1,14 @@
+[
+  {
+    "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "title": "Monthly Operations Report",
+    "type": "Report",
+    "status": "InProgress",
+    "authorId": "11111111-1111-1111-1111-111111111111",
+    "authorName": "Charlie Junior",
+    "createdAt": "2026-05-18T10:00:00Z",
+    "updatedAt": "2026-05-18T10:05:00Z",
+    "attachmentPath": null,
+    "currentStep": 1
+  }
+]

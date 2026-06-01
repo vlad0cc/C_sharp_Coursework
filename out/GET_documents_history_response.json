@@ -1,0 +1,24 @@
+[
+  {
+    "id": "44444444-4444-4444-4444-444444444444",
+    "documentId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "assigneeId": "22222222-2222-2222-2222-222222222222",
+    "assigneeName": "Bob Manager",
+    "assigneePosition": "Manager",
+    "step": 1,
+    "status": "Signed",
+    "comment": "Reviewed.",
+    "signedAt": "2026-05-18T10:10:00Z"
+  },
+  {
+    "id": "55555555-5555-5555-5555-555555555555",
+    "documentId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "assigneeId": "33333333-3333-3333-3333-333333333333",
+    "assigneeName": "Alice Director",
+    "assigneePosition": "Director",
+    "step": 2,
+    "status": "Active",
+    "comment": null,
+    "signedAt": null
+  }
+]

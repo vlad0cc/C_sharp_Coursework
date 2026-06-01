@@ -1,0 +1,8 @@
+{
+  "fullName": "Alice Director",
+  "email": "director@simple-edms.local",
+  "password": "Password123!",
+  "position": "Director",
+  "department": "Executive",
+  "managerId": null
+}
